@@ -3,6 +3,8 @@ import { ArrowRight, ArrowUpRight, Calendar, CheckCircle2, Clock, Globe2, Mail, 
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { NurtiveLogoMark } from './Navbar';
 import { EASE_OUT_EXPO, Reveal } from './MotionPrimitives';
+import { ProjectContactSection } from './ProjectContactSection';
+import { CinematicFooter } from './CinematicFooter';
 
 const BOOKING_LINK = 'https://calendar.app.google/WQ7NSLT2vyhMrBm27';
 const BOOKING_EMBED_URL =
@@ -131,6 +133,8 @@ export const ContactFooterSection: React.FC<ContactFooterSectionProps> = ({
 
   return (
     <>
+      <ProjectContactSection preselectedScope={preselectedScope} scheduleSignal={scheduleSignal} />
+      {false && (
       <section id="contact" className="booking-section">
         <span className="booking-ambient booking-ambient--lime" aria-hidden="true" />
         <span className="booking-ambient booking-ambient--violet" aria-hidden="true" />
@@ -182,6 +186,7 @@ export const ContactFooterSection: React.FC<ContactFooterSectionProps> = ({
           </Reveal>
         </div>
       </section>
+      )}
 
       {false && (
       <section
@@ -489,7 +494,7 @@ export const ContactFooterSection: React.FC<ContactFooterSectionProps> = ({
       </section>
       )}
 
-      <AnimatePresence>
+      {false && <AnimatePresence>
         {schedulerOpen && <motion.div className="scheduler-modal" role="dialog" aria-modal="true" aria-labelledby="scheduler-title" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={event => { if (event.target === event.currentTarget) setSchedulerOpen(false); }}>
           <motion.div ref={schedulerRef} className="scheduler-modal__panel" initial={reduced ? false : { opacity: 0, y: 24, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 16, scale: .985 }} transition={{ duration: reduced ? 0 : .35, ease: EASE_OUT_EXPO }}>
             <header><div><span>Live Google Calendar availability</span><h3 id="scheduler-title">Choose a time with Nurtive</h3></div><button type="button" aria-label="Close scheduler" autoFocus onClick={() => setSchedulerOpen(false)}><X /></button></header>
@@ -497,8 +502,10 @@ export const ContactFooterSection: React.FC<ContactFooterSectionProps> = ({
             <footer><span>Times and availability are provided live by Google Calendar.</span><a href={BOOKING_LINK} target="_blank" rel="noopener noreferrer">Open externally <ArrowUpRight /></a></footer>
           </motion.div>
         </motion.div>}
-      </AnimatePresence>
+      </AnimatePresence>}
 
+      <CinematicFooter onNavigate={onNavigate} newsletterEmail={newsletterEmail} newsletterJoined={newsletterJoined} onNewsletterEmail={setNewsletterEmail} onNewsletterSubmit={handleNewsletter} onLegal={setLegalModal} />
+      {false && <>
       {/* Quiet Footer */}
       <footer style={{ borderTop: '1px solid var(--nurtive-hair)', paddingTop: '4rem', paddingBottom: '2.5rem' }}>
         <div className="container">
@@ -617,6 +624,7 @@ export const ContactFooterSection: React.FC<ContactFooterSectionProps> = ({
           </div>
         </div>
       </footer>
+      </>}
 
       {/* Legal Notice Modal */}
       <AnimatePresence>
