@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { PortfolioShowcase } from './components/PortfolioShowcase';
 import { ServicesMap } from './components/ServicesMap';
+import { WhySection } from './components/WhySection';
 import { AboutTeamSection } from './components/AboutTeamSection';
 import { ProcessSection } from './components/ProcessSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
@@ -19,6 +20,7 @@ const TRACKED_SECTIONS = [
   'top',
   'work',
   'services',
+  'why-nurtive',
   'about',
   'process',
   'testimonials',
@@ -90,7 +92,7 @@ export default function App() {
         if (!el) continue;
         const rect = el.getBoundingClientRect();
         if (rect.top <= threshold) {
-          current = NAV_TRACKED_IDS.has(id) ? id : current;
+          current = id === 'why-nurtive' ? 'services' : NAV_TRACKED_IDS.has(id) ? id : current;
         }
       }
       setActiveSection(current);
@@ -123,8 +125,9 @@ export default function App() {
           <HeroSection onNavigate={navigateTo} />
           <PortfolioShowcase onStartSimilar={handleStartSimilar} />
           <ServicesMap />
-          <AboutTeamSection />
+          <WhySection />
           <ProcessSection />
+          <AboutTeamSection />
           <TestimonialsSection />
           <FaqSection onNavigateContact={handleFaqToContact} />
           <ContactFooterSection
